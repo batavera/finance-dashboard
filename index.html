@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Finance Dashboard</h1>
+      <p>Controle suas entradas e saídas</p>
+    </header>
+
+    <main>
+      <section class="summary">
+        <div class="card income">
+          <h2>Entradas</h2>
+          <p id="incomeAmount">R$ 0,00</p>
+        </div>
+
+        <div class="card expense">
+          <h2>Saídas</h2>
+          <p id="expenseAmount">R$ 0,00</p>
+        </div>
+
+        <div class="card balance">
+          <h2>Saldo</h2>
+          <p id="balanceAmount">R$ 0,00</p>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2>Nova Transação</h2>
+
+        <form id="transactionForm">
+          <div class="form-group">
+            <label for="description">Descrição</label>
+            <input
+              type="text"
+              id="description"
+              name="description"
+              placeholder="Ex: Salário, Aluguel, Mercado"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="amount">Valor</label>
+            <input
+              type="number"
+              id="amount"
+              name="amount"
+              placeholder="Ex: 1500"
+              step="0.01"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="type">Tipo</label>
+            <select id="type" name="type" required>
+              <option value="">Selecione</option>
+              <option value="entrada">Entrada</option>
+              <option value="saida">Saída</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Categoria</label>
+            <input
+              type="text"
+              id="category"
+              name="category"
+              placeholder="Ex: Trabalho, Casa, Alimentação"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="date">Data</label>
+            <input type="date" id="date" name="date" required />
+          </div>
+
+          <button type="submit" class="btn-submit">Adicionar Transação</button>
+          <button type="button" id="cancelEdit" class="btn-cancel">Cancelar</button>
+        </form>
+      </section>
+
+      <section class="filter-section">
+        <h2>Filtrar Transações</h2>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="todas">Todas</button>
+          <button class="filter-btn" data-filter="entrada">Entradas</button>
+          <button class="filter-btn" data-filter="saida">Saídas</button>
+        </div>
+      </section>
+
+      <section class="transactions-section">
+        <h2>Lista de Transações</h2>
+        <ul id="transactionList" class="transaction-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
